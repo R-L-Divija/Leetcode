@@ -1,23 +1,16 @@
 class Solution {
-    public boolean func(int index,String s,List<String>w,List<String>temp,int []dp){
-     if(index==s.length())return true;
-     if(dp[index]!=-1)return dp[index]==1;
-     for(int i=index;i<s.length();i++){
-         String s1=s.substring(index,i+1);
-         if(w.contains(s1)){
-            temp.add(s1);
-            if(func(i+1,s,w,temp,dp)){
-                dp[index]=1;
-                return true;
-            }
-         }
-     }
-     dp[index]=0;
-     return false;
-    }
     public boolean wordBreak(String s, List<String> wordDict) {
-        int dp[]=new int[s.length()+1];
-        Arrays.fill(dp,-1);
-        return func(0,s,wordDict,new ArrayList<>(),dp);
+        Set<String>set=new HashSet<>(wordDict);
+        boolean dp[]=new boolean[s.length()+1];
+        dp[0]=true;
+
+        for(int i=1;i<=s.length();i++){
+            for(int j=0;j<i;j++){
+                if(dp[j]&&set.contains(s.substring(j,i))){
+                    dp[i]=true;
+                break;}
+            }
+        }
+        return dp[s.length()];
     }
 }
