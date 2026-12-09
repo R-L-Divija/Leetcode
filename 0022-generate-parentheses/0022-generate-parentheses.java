@@ -6,12 +6,12 @@ class Solution {
             return;
         }
         if(o<n){
-             func(s+"(",o+1,c,n);
+            func(s+"(",o+1,c,n);
         }
         if(c<o){
-             func(s+")",o,c+1,n);
+            func(s+")",o,c+1,n);
         }
-      
+        return;
     }
     public List<String> generateParenthesis(int n) {
         ans=new ArrayList<>();
