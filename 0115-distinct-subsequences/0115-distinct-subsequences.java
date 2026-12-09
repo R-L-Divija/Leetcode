@@ -1,21 +1,19 @@
 class Solution {
-    public int func(String s1,String s2,int i,int j,int dp[][]){
-        if(j==s2.length())return 1;
-        if(i==s1.length())return 0;
-        if(dp[i][j]!=-1)return dp[i][j];
-        int r=0;
-        if(s1.charAt(i)==s2.charAt(j)){
-            int t=func(s1,s2,i+1,j+1,dp);
-            int nt=func(s1,s2,i+1,j,dp);
-            r=t+nt;
-        }else r=func(s1,s2,i+1,j,dp);
-        return dp[i][j]=r;
-    }
     public int numDistinct(String s, String t) {
-        int dp[][]=new int[s.length()][t.length()];
-        for(int x[]:dp){
-            Arrays.fill(x,-1);
+        int n=s.length();
+        int m=t.length();
+        
+        int dp[][]=new int[n+1][m+1];
+        for(int i=0;i<n;i++){
+            dp[i][0]=1;
         }
-        return func(s,t,0,0,dp);
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=m;j++){
+
+if(s.charAt(i-1)==t.charAt(j-1))dp[i][j]=dp[i-1][j-1]+dp[i-1][j];
+else dp[i][j]=dp[i-1][j];
+            }
+        }
+        return dp[n][m];
     }
 }
