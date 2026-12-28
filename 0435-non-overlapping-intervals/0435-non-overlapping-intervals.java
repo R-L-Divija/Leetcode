@@ -1,20 +1,23 @@
 class Solution {
-    public int eraseOverlapIntervals(int[][] intervals) {
-     Arrays.sort(intervals, (a,b)->a[1]-b[1]);
-     Stack<Integer>st=new Stack<>();
-     int c=0;
-     for(int i=0;i<intervals.length;i++){
-        if(st.isEmpty()){
-         st.push(intervals[i][1]);
-        
-        }else{
-            int t=st.peek();
-            if(t<=intervals[i][0]){
-                 st.push(intervals[i][1]);
+    public int eraseOverlapIntervals(int[][] arr) {
+        Arrays.sort(arr,(a,b)->a[1]-b[1]);
+        int c=0;
+
+        int ps=arr[0][0];
+        int pe=arr[0][1];
+
+        for(int i=1;i<arr.length;i++){
+            int x=arr[i][0];
+            int y=arr[i][1];
+
+            if(pe>x){
+                c++;
+                continue;
             }
-              else c++;
+            ps=x;
+            pe=y;
+        
         }
-     }  
-     return c; 
+return c;
     }
 }
