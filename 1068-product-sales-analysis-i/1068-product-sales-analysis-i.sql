@@ -1,2 +1,2 @@
 # Write your MySQL query statement below
-SELECT p.product_name as product_name, s.year as year, s.price as price FROM Sales as s JOIN Product as p ON s.product_id=p.product_id;
+SELECT product_name,year,price FROM Sales AS s LEFT JOIN Product AS p ON s.product_id=p.product_id;
